@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster Quest: learn OpenShift by doing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo" aria-hidden="true">◆</span><div><b>Cluster Quest</b><span class="sub">learn the OpenShift <code>oc</code> CLI on a simulated fleet</span></div></div>
+  <div class="rank" title="Rank and experience">
+    <span id="rankName">Cadet</span>
+    <div class="xpbar" aria-hidden="true"><div id="xpFill"></div></div>
+    <span id="xpText">0 XP</span>
+  </div>
+  <nav class="top-actions">
+    <button id="btnMap" type="button">☰ Quests</button>
+    <button id="btnHelp" type="button">? How to play</button>
+    <button id="btnSound" type="button" aria-pressed="true" title="Toggle sound">♪</button>
+  </nav>
+</header>
+
+<main id="layout">
+  <aside id="questPanel" aria-label="Current quest">
+    <div id="atlasPanel" hidden></div>
+    <div id="questBody">
+    <div id="qChapter" class="chapter"></div>
+    <h2 id="qTitle"></h2>
+    <div id="qRating" class="rating" title="Stars scale the XP this quest pays out and are kept as your best rating on the quest atlas."></div>
+    <div id="qTimer" class="timer" hidden></div>
+    <div id="qBrief" class="brief"></div>
+    <h3 id="objHead">Objectives</h3>
+    <ul id="qObjs"></ul>
+    <div id="qFiles" class="files" hidden></div>
+    <div class="hintbox">
+      <div class="hintrow"><button id="btnHint" type="button">💡 Hint</button><span id="hintNote"></span></div>
+      <ol id="hints"></ol>
+    </div>
+    <div class="qactions"><button id="btnRestart" type="button">↺ Restart quest</button><button id="btnAtlas" type="button">🗺 Quest atlas</button></div>
+    </div>
+  </aside>
+
+  <section id="play">
+    <div id="mapWrap">
+      <canvas id="map" aria-label="World map: islands are clusters, fenced plots are projects. Click to walk."></canvas>
+      <div id="mapHud"><span id="hudLoc"></span><span id="hudCtx"></span></div>
+      <div id="mapEvents" aria-hidden="true"></div>
+      <div id="mapHelp"></div>
+      <div id="mapCard" hidden></div>
+      <div id="dpad" aria-label="Movement pad">
+        <button type="button" data-dir="up" aria-label="Walk up">▲</button>
+        <button type="button" data-dir="left" aria-label="Walk left">◀</button>
+        <button type="button" data-act="interact" aria-label="Inspect">E</button>
+        <button type="button" data-dir="right" aria-label="Walk right">▶</button>
+        <button type="button" data-dir="down" aria-label="Walk down">▼</button>
+      </div>
+    </div>
+    <section id="termWrap" aria-label="Terminal">
+      <div id="term" role="log" aria-live="polite"></div>
+      <form id="cmdForm" autocomplete="off">
+        <label for="cmd" id="prompt"></label>
+        <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send">
+      </form>
+      <div id="touchbar" aria-label="Quick keys">
+        <button type="button" data-key="Tab">Tab</button><button type="button" data-key="ArrowUp">↑</button>
+        <button type="button" data-ins="oc ">oc</button><button type="button" data-ins="get ">get</button><button type="button" data-ins="describe ">describe</button>
+        <button type="button" data-ins="apply -f ">apply -f</button><button type="button" data-ins="edit ">edit</button><button type="button" data-ins="-n ">-n</button><button type="button" data-ins="--">--</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="editor" hidden>
+  <div class="ed-card" role="dialog" aria-modal="true" aria-labelledby="edName">
+    <div class="ed-head"><b id="edName"></b><span id="edStatus"></span></div>
+    <div class="ed-body">
+      <textarea id="edText" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="File contents"></textarea>
+      <div id="edForm" hidden></div>
+    </div>
+    <div class="ed-actions">
+      <span class="ed-tip">Replace every <code>&lt;TODO:…&gt;</code>. <span class="kbd">Ctrl+S</span> saves, <span class="kbd">Esc</span> closes.</span>
+      <button type="button" id="edFormBtn">🧩 Form helper (−1★)</button>
+      <button type="button" id="edCancel">Close</button>
+      <button type="button" class="primary" id="edSave">Save</button>
+    </div>
+  </div>
+</div>
+<div id="modal" hidden><div class="card" id="modalCard" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="sim.js"></script>
+<script src="yaml.js"></script>
+<script src="net.js"></script>
+<script src="crd.js"></script>
+<script src="acm.js"></script>
+<script src="oc.js"></script>
+<script src="quests.js"></script>
+<script src="quests-net.js"></script>
+<script src="quests-fleet.js"></script>
+<script src="map.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
